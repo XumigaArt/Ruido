@@ -7,9 +7,40 @@ body {
     align-items: center;     /* Centers vertically */
 }
 
-.RuidoLogo img {
+
+/* Logo Inicial */
+
+#ruidoLogo img {
+    width: clamp(150px, 30vw, 1000px); /* Minimum 150px, scales at 30% of screen width, caps at 300px */
+    height: auto;
+    display: block;
+    margin: auto; /* Centers the image horizontally */
+}
+
+
+/* Start Menu */
+
+#startMenu img {
     width: clamp(150px, 30vw, 300px); /* Minimum 150px, scales at 30% of screen width, caps at 300px */
     height: auto;
     display: block;
     margin: auto; /* Centers the image horizontally */
+}
+
+#startMenu {
+    background-color: #DD312F;
+    display: flex;
+    flex-direction: column; /* Stacks the buttons vertically */
+    align-items: center;    /* Centers the buttons horizontally */
+    gap: 20px;              /* Adds space between buttons */
+}
+
+.menuBtns {
+    background-color: #383637;
+    color: white;
+    border: none;
+    margin: auto;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effects */
 }

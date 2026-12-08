@@ -1,0 +1,76 @@
+window.onload = function() {
+
+    var ruidoLogo = document.getElementById("ruidoLogo");
+    var startMenu = document.getElementById("startMenu");
+
+
+
+    startMenu.style.display = "none";
+
+
+//Logo Inicial
+
+    var ruidoLogo = document.getElementById("ruidoLogo");
+
+    if (ruidoLogo) {
+        setTimeout(() => {
+            const fadeOut = ruidoLogo.animate(
+                [
+                    { opacity: 1 },
+                    { opacity: 0 }
+                ],
+                {
+                    duration: 1000, // 1 second fade-out
+                    easing: "ease-out",
+                    fill: "forwards"
+                }
+            );
+
+            fadeOut.onfinish = () => {
+                ruidoLogo.style.display = "none";
+                console.log("Logo hidden after fade-out");
+            };
+        }, 500);
+    }
+
+
+//Start Menu
+
+    
+
+    if (startMenu) {
+        setTimeout(() => {
+            startMenu.style.display = "block";
+            const fadeIn = startMenu.animate(
+                [
+                    { opacity: 0 },
+                    { opacity: 1 }
+                ],
+                {
+                    duration: 1000, // 1 second fade-out
+                    easing: "ease-out",
+                    fill: "forwards"
+                }
+            );
+
+            fadeIn.onfinish = () => {
+                startMenu.style.display = "block";
+            };
+        }, 1000);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+};
