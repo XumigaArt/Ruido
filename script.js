@@ -30,7 +30,7 @@ window.onload = function() {
                 ruidoLogo.style.display = "none";
                 console.log("Logo hidden after fade-out");
             };
-        }, 500);
+        }, 3000);
     }
 
 
@@ -56,7 +56,7 @@ window.onload = function() {
             fadeIn.onfinish = () => {
                 startMenu.style.display = "block";
             };
-        }, 1000);
+        }, 4000);
     }
 
 

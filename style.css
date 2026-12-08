@@ -11,7 +11,7 @@ body {
 /* Logo Inicial */
 
 #ruidoLogo img {
-    width: clamp(150px, 30vw, 1000px); /* Minimum 150px, scales at 30% of screen width, caps at 300px */
+    width: clamp(150px, 60vw, 1000px); /* Minimum 150px, scales at 30% of screen width, caps at 300px */
     height: auto;
     display: block;
     margin: auto; /* Centers the image horizontally */
@@ -21,26 +21,45 @@ body {
 /* Start Menu */
 
 #startMenu img {
-    width: clamp(150px, 30vw, 300px); /* Minimum 150px, scales at 30% of screen width, caps at 300px */
+    width: clamp(300px, 30vw, 500px); /* Minimum 150px, scales at 30% of screen width, caps at 300px */
     height: auto;
     display: block;
-    margin: auto; /* Centers the image horizontally */
+    margin: 0 auto; /* Centers the image horizontally */
+    margin-top: 10vh;
 }
 
 #startMenu {
-    background-color: #DD312F;
+    
+    height: 100vh;
     display: flex;
-    flex-direction: column; /* Stacks the buttons vertically */
+    flex-direction: column;
+    justify-content: center; /* Centers the buttons vertically */
     align-items: center;    /* Centers the buttons horizontally */
-    gap: 20px;              /* Adds space between buttons */
+    gap: 20px;
 }
 
-.menuBtns {
+#menuBtns {
+    margin-top: 10vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    
+}
+
+/* Buttons */
+
+.menuBtn {
+    
     background-color: #383637;
     color: white;
     border: none;
-    margin: auto;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effects */
+    border-radius: 2vh;
+    padding: 10px 20px;
+    font-size: 5rem;
+}
+
+.menuBtn:hover {
+    
+    background-color: #DD312F;
 }
