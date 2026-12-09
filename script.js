@@ -6,6 +6,24 @@ window.onload = function() {
     var startMenu = document.getElementById("startMenu");
     startMenu.style.display = "none";
     var startButton = document.getElementById("startButton");
+    var audioBtn = new Audio("Sons/audioBtn.mp3");
+
+// Sons
+
+function audioBtnF() {
+        audioBtn.play
+        audioBtn.volume = 1;
+        console.log("Button sound played");
+    }
+
+
+
+
+
+
+
+// Funcoes?
+
 
     function startGame() {
         // Your game starting logic here
@@ -75,6 +93,10 @@ window.onload = function() {
         startMenu.style.display = "none";
         console.log("Start button clicked, start menu hidden");
         startGame();
+    }
+
+     startButton.onmouseover = function() {
+        audioBtnF()
     }
 
 
