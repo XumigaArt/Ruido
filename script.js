@@ -1,11 +1,20 @@
 window.onload = function() {
 
+
+
     var ruidoLogo = document.getElementById("ruidoLogo");
     var startMenu = document.getElementById("startMenu");
-
-
-
     startMenu.style.display = "none";
+    var startButton = document.getElementById("startButton");
+
+    function startGame() {
+        // Your game starting logic here
+        console.log("Game started!");
+    }
+
+
+
+    
 
 
 //Logo Inicial
@@ -59,6 +68,14 @@ window.onload = function() {
         }, 4000);
     }
 
+
+    //Buttons
+
+    startButton.onclick = function() {
+        startMenu.style.display = "none";
+        console.log("Start button clicked, start menu hidden");
+        startGame();
+    }
 
 
 
