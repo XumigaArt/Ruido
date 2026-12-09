@@ -8,19 +8,30 @@ window.onload = function() {
     var startButton = document.getElementById("startButton");
     var optionsButton = document.getElementById("optionsButton");
     var quitButton = document.getElementById("quitButton");
-    var audioBtn = new Audio("Sons/audioBtn.mp3");
+    var startMenuBGAudio = new Audio("Sons/startMenuBGAudio.mp3");
+    var audioBtnHover = new Audio("Sons/audioBtnHover.mp3");
+    var audioBtnClick = new Audio("Sons/audioBtnClick.mp3");
 
 // Sons
 
 
 
-function audioBtnF() {
-        audioBtn.pause();
-        audioBtn.currentTime = 0;
-        audioBtn.play();
-        audioBtn.volume = 1;
-        console.log("Button sound played");
+    function audioBtnHoverF() {
+        audioBtnHover.pause();
+        audioBtnHover.currentTime = 0;
+        audioBtnHover.play();
+        audioBtnHover.volume = 0.3;
     }
+    function audioBtnClickF() {
+        audioBtnClick.pause();
+        audioBtnClick.currentTime = 0;
+        audioBtnClick.play();
+        audioBtnClick.volume = 0.3;
+        console.log("Button Click");
+    }
+
+
+
 
 
 
@@ -41,6 +52,9 @@ function audioBtnF() {
 //Start Menu
 
     function startMenuF() {
+        startMenuBGAudio.play();
+        startMenuBGAudio.loop = true;
+
         if (startMenu) {
             setTimeout(() => {
                 startMenu.style.display = "block";
@@ -97,22 +111,32 @@ function audioBtnF() {
     //Buttons
 
     startButton.onclick = function() {
+        audioBtnClickF();
         startMenu.style.display = "none";
         console.log("Start button clicked, start menu hidden");
         startGame();
     }
 
     startButton.onmouseover = function() {
-        audioBtnF()
+        audioBtnHoverF()
     }
 
+
+    optionsButton.onclick = function() {
+        audioBtnClickF();
+    }
 
     optionsButton.onmouseover = function() {
-        audioBtnF()
+        audioBtnHoverF()
     }
     
+
+    quitButton.onclick = function() {
+        audioBtnClickF();
+    }
+
     quitButton.onmouseover = function() {
-        audioBtnF()
+        audioBtnHoverF()
     }
 
 
