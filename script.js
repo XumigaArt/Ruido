@@ -65,7 +65,7 @@ window.onload = function() {
             fadeIn.onfinish = () => {
                 startMenu.style.display = "block";
             };
-        }, 4000);
+        }, 4100);
     }
 
 
