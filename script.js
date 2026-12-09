@@ -6,12 +6,18 @@ window.onload = function() {
     var startMenu = document.getElementById("startMenu");
     startMenu.style.display = "none";
     var startButton = document.getElementById("startButton");
+    var optionsButton = document.getElementById("optionsButton");
+    var quitButton = document.getElementById("quitButton");
     var audioBtn = new Audio("Sons/audioBtn.mp3");
 
 // Sons
 
+
+
 function audioBtnF() {
-        audioBtn.play
+        audioBtn.pause();
+        audioBtn.currentTime = 0;
+        audioBtn.play();
         audioBtn.volume = 1;
         console.log("Button sound played");
     }
@@ -32,6 +38,31 @@ function audioBtnF() {
 
 
 
+//Start Menu
+
+    function startMenuF() {
+        if (startMenu) {
+            setTimeout(() => {
+                startMenu.style.display = "block";
+                const fadeIn = startMenu.animate(
+                    [
+                        { opacity: 0 },
+                        { opacity: 1 }
+                    ],
+                    {
+                        duration: 1000, // 1 second fade-out
+                        easing: "ease-out",
+                        fill: "forwards"
+                    }
+                );
+
+                fadeIn.onfinish = () => {
+                    startMenu.style.display = "block";
+                };
+            }, 1100);
+        }
+    }
+
     
 
 
@@ -39,9 +70,8 @@ function audioBtnF() {
 
     var ruidoLogo = document.getElementById("ruidoLogo");
 
-    if (ruidoLogo) {
-        setTimeout(() => {
-            const fadeOut = ruidoLogo.animate(
+    ruidoLogo.onclick = function() {
+        const fadeOut = ruidoLogo.animate(
                 [
                     { opacity: 1 },
                     { opacity: 0 }
@@ -57,34 +87,11 @@ function audioBtnF() {
                 ruidoLogo.style.display = "none";
                 console.log("Logo hidden after fade-out");
             };
-        }, 3000);
+
+            
+        startMenuF();    
     }
 
-
-//Start Menu
-
-    
-
-    if (startMenu) {
-        setTimeout(() => {
-            startMenu.style.display = "block";
-            const fadeIn = startMenu.animate(
-                [
-                    { opacity: 0 },
-                    { opacity: 1 }
-                ],
-                {
-                    duration: 1000, // 1 second fade-out
-                    easing: "ease-out",
-                    fill: "forwards"
-                }
-            );
-
-            fadeIn.onfinish = () => {
-                startMenu.style.display = "block";
-            };
-        }, 4100);
-    }
 
 
     //Buttons
@@ -95,7 +102,16 @@ function audioBtnF() {
         startGame();
     }
 
-     startButton.onmouseover = function() {
+    startButton.onmouseover = function() {
+        audioBtnF()
+    }
+
+
+    optionsButton.onmouseover = function() {
+        audioBtnF()
+    }
+    
+    quitButton.onmouseover = function() {
         audioBtnF()
     }
 
