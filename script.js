@@ -4,13 +4,21 @@ window.onload = function() {
 
     var ruidoLogo = document.getElementById("ruidoLogo");
     var startMenu = document.getElementById("startMenu");
+    var jogo = document.getElementById("jogo");
     startMenu.style.display = "none";
+    jogo.style.display = "none";
+
+
     var startButton = document.getElementById("startButton");
     var optionsButton = document.getElementById("optionsButton");
     var quitButton = document.getElementById("quitButton");
     var startMenuBGAudio = new Audio("Sons/startMenuBGAudio.mp3");
     var audioBtnHover = new Audio("Sons/audioBtnHover.mp3");
     var audioBtnClick = new Audio("Sons/audioBtnClick.mp3");
+    var character = document.getElementById("character");
+    var gameBackground = document.getElementById("gameBackground");
+    
+    
 
 // Sons
 
@@ -41,10 +49,49 @@ window.onload = function() {
 
 // Funcoes?
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let animacaoAtiva = true;
+
+async function animarPersonagem() {
+    /*
+    while (animacaoAtiva) {
+        character.src = "images/character1.png";
+    await sleep(100);
+  
+    character.src = "images/character2.png";
+    await sleep(100);
+  
+    character.src = "images/character1.png";
+    }*/
+sprite_num=1;
+    setInterval(function () {
+        character.src = "images/character"+sprite_num+".png";
+        sprite_num++
+        if(sprite_num==3)
+            sprite_num=1;
+    },400)
+
+
+
+    i=0;
+setInterval(function () {
+    document.getElementById("gameBackground").style.backgroundPositionX=i+"px"  ;
+    i-=10;
+},100)
+  }
+
+
+// JOGO 
+
 
     function startGame() {
-        // Your game starting logic here
+        gameBackground.style.backgroundImage = "url(images/gameBackground.jpg)";
         console.log("Game started!");
+        jogo.style.display = "block";
+
+        // Character
+        animarPersonagem()
+
     }
 
 
