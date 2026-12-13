@@ -130,7 +130,7 @@ function backgroundF () {
             New1.style.rotate = newBlockRotation+"deg";
             //Position
             var newBlockPosLeft = Math.random() * 700 + 100;
-            var newBlockPosTop = Math.random() * 300 + 100;
+            var newBlockPosTop = Math.random() * 200 + 100;
             New1.style.left = newBlockPosLeft+"px"
             New1.style.top = newBlockPosTop+"px"
             console.log(newBlockPosLeft);
