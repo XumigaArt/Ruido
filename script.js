@@ -12,9 +12,9 @@ window.onload = function() {
     var startButton = document.getElementById("startButton");
     var optionsButton = document.getElementById("optionsButton");
     var quitButton = document.getElementById("quitButton");
-    var startMenuBGAudio = new Audio("Sons/startMenuBGAudio.mp3");
-    var audioBtnHover = new Audio("Sons/audioBtnHover.mp3");
-    var audioBtnClick = new Audio("Sons/audioBtnClick.mp3");
+    var startMenuBGAudio = new Audio("sons/startMenuBGAudio.mp3");
+    var audioBtnHover = new Audio("sons/audioBtnHover.mp3");
+    var audioBtnClick = new Audio("sons/audioBtnClick.mp3");
     var character = document.getElementById("character");
     var background1 = document.getElementById("background1");
     var background2 = document.getElementById("background2");
@@ -93,9 +93,9 @@ function invocarNewF () {
 
 
     function startGame() {
-        background1.style.backgroundImage = "url(images/background1.jpg)";
-        background2.style.backgroundImage = "url(images/background2.png)";
-        background3.style.backgroundImage = "url(images/background3.png)";
+        background1.style.backgroundImage = "url(images/bg1.jpg)";
+        background2.style.backgroundImage = "url(images/bg2.png)";
+        background3.style.backgroundImage = "url(images/bg3.png)";
         levelbar.style.backgroundImage = "url(images/path_bar.png)";
         jogo.style.display = "block";
 
