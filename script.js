@@ -23,8 +23,8 @@ window.onload = function() {
 
     //News
 
-    var fakeNew1 = document.getElementById("fakeNew1");
-    fakeNew1.style.display = "none";
+    var New1 = document.getElementById("New1");
+    New1.style.display = "none";
     
     
 
@@ -83,10 +83,7 @@ function backgroundF () {
     },50)
 }
 
-function invocarNewF () {
-    fakeNew1.style.display = "block";
 
-}
 
 
 // JOGO 
@@ -108,13 +105,139 @@ function invocarNewF () {
         backgroundF()
 
         //invocar New
-        var newsVelocity = 3000
+
+        var newsVelocity = 10000
+
+
+        function invTrueNew () {
+
+            document.getElementById("h2New1").innerHTML = "True New"
+            document.getElementById("pNew1").innerHTML = "Esta notícia é factual!!"
+        }
+
+        function invFakeNew () {
+
+            document.getElementById("h2New1").innerHTML = "Fake New"
+            document.getElementById("pNew1").innerHTML = "Esta notícia é falsa!!"
+        }
+
+
+        function invocarNewF () {
+            New1.style.display = "block";
+
+            //Position
+            var newBlockRotation = Math.random()  * 12 - 6;
+            console.log(newBlockRotation);
+            New1.style.rotate = newBlockRotation+"deg";
+
+
+            
+            
+            
+            //True or False
+
+            var fakeOrTrue = Math.random() < 0.5;
+
+            console.log(fakeOrTrue);
+            if (fakeOrTrue == false) {
+                invFakeNew()
+            }
+            else {
+                invTrueNew()
+            }
+
+            // Esconder New - Time's UP
+            setTimeout(function() {
+                New1.style.display = "none";
+            },newsVelocity-4000)
+            
+        }
+
+        //Invocar New1
 
         setTimeout(function () {
             setInterval(function () {
                 invocarNewF()
             }, newsVelocity)  
-        }, 3000)
+        },)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
 
@@ -216,11 +339,13 @@ function invocarNewF () {
     var trueBtn1 = document.getElementById("trueBtn1")
     var fakeBtn1 = document.getElementById("fakeBtn1")
     trueBtn1.onclick = function() {
-        fakeNew1.style.display = "none";
+        New1.style.display = "none";
     }
     fakeBtn1.onclick = function() {
-        fakeNew1.style.display = "none";
+        New1.style.display = "none";
     }
+
+    
 
 
 
