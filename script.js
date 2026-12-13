@@ -16,7 +16,15 @@ window.onload = function() {
     var audioBtnHover = new Audio("Sons/audioBtnHover.mp3");
     var audioBtnClick = new Audio("Sons/audioBtnClick.mp3");
     var character = document.getElementById("character");
-    var gameBackground = document.getElementById("gameBackground");
+    var background1 = document.getElementById("background1");
+    var background2 = document.getElementById("background2");
+    var background3 = document.getElementById("background3");
+    var levelbar = document.getElementById("levelbar");
+
+    //News
+
+    var fakeNew1 = document.getElementById("fakeNew1");
+    fakeNew1.style.display = "none";
     
     
 
@@ -35,7 +43,6 @@ window.onload = function() {
         audioBtnClick.currentTime = 0;
         audioBtnClick.play();
         audioBtnClick.volume = 0.3;
-        console.log("Button Click");
     }
 
 
@@ -49,48 +56,65 @@ window.onload = function() {
 
 // Funcoes?
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-let animacaoAtiva = true;
 
-async function animarPersonagem() {
-    /*
-    while (animacaoAtiva) {
-        character.src = "images/character1.png";
-    await sleep(100);
-  
-    character.src = "images/character2.png";
-    await sleep(100);
-  
-    character.src = "images/character1.png";
-    }*/
-sprite_num=1;
+
+function animarPersonagemF() {
+
+    sprite_num=1;
     setInterval(function () {
         character.src = "images/character"+sprite_num+".png";
         sprite_num++
         if(sprite_num==3)
             sprite_num=1;
-    },400)
+    },200)
+}
 
+function backgroundF () {
+    pos1=0;
+    pos2=0;
+    pos3=0
+    setInterval(function () {
+        document.getElementById("background1").style.backgroundPositionX=pos1+"px"  ;
+        pos1-=1;
+        document.getElementById("background2").style.backgroundPositionX=pos2+"px"  ;
+        pos2-=5;
+        document.getElementById("background3").style.backgroundPositionX=pos3+"px"  ;
+        pos3-=10;
+    },50)
+}
 
+function invocarNewF () {
+    fakeNew1.style.display = "block";
 
-    i=0;
-setInterval(function () {
-    document.getElementById("gameBackground").style.backgroundPositionX=i+"px"  ;
-    i-=10;
-},100)
-  }
+}
 
 
 // JOGO 
 
 
     function startGame() {
-        gameBackground.style.backgroundImage = "url(images/gameBackground.jpg)";
-        console.log("Game started!");
+        background1.style.backgroundImage = "url(images/background1.jpg)";
+        background2.style.backgroundImage = "url(images/background2.png)";
+        background3.style.backgroundImage = "url(images/background3.png)";
+        levelbar.style.backgroundImage = "url(images/path_bar.png)";
         jogo.style.display = "block";
 
+
         // Character
-        animarPersonagem()
+        animarPersonagemF()
+        
+        
+        //background
+        backgroundF()
+
+        //invocar New
+
+        setTimeout(function () {
+            setInterval(function () {
+                invocarNewF()
+            }, 3000)  
+        }, 3000)
+   
 
     }
 
@@ -111,7 +135,7 @@ setInterval(function () {
                         { opacity: 1 }
                     ],
                     {
-                        duration: 1000, // 1 second fade-out
+                        duration: 300, // 1 second fade-out
                         easing: "ease-out",
                         fill: "forwards"
                     }
@@ -120,7 +144,7 @@ setInterval(function () {
                 fadeIn.onfinish = () => {
                     startMenu.style.display = "block";
                 };
-            }, 1100);
+            }, 400);
         }
     }
 
@@ -138,7 +162,7 @@ setInterval(function () {
                     { opacity: 0 }
                 ],
                 {
-                    duration: 1000, // 1 second fade-out
+                    duration: 300, // 1 second fade-out
                     easing: "ease-out",
                     fill: "forwards"
                 }
@@ -146,7 +170,6 @@ setInterval(function () {
 
             fadeOut.onfinish = () => {
                 ruidoLogo.style.display = "none";
-                console.log("Logo hidden after fade-out");
             };
 
             
@@ -184,6 +207,20 @@ setInterval(function () {
 
     quitButton.onmouseover = function() {
         audioBtnHoverF()
+    }
+
+
+
+
+    // News Buttons
+
+    var trueBtn1 = document.getElementById("trueBtn1")
+    var fakeBtn1 = document.getElementById("fakeBtn1")
+    trueBtn1.onclick = function() {
+        fakeNew1.style.display = "none";
+    }
+    fakeBtn1.onclick = function() {
+        fakeNew1.style.display = "none";
     }
 
 

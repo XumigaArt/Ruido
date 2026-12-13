@@ -67,9 +67,39 @@ body {
 
 /* JOGO */
 
-#jogo, #gameBackground {
+#jogo {
+    position: relative;
     height: 600px;
     width: 1000px;
     background-repeat: no-repeat;
     background-repeat: repeat-x;
+}
+
+#background1, #background2, #background3, #levelbar {
+    position: absolute;
+    height: 600px;
+    width: 1000px;
+    background-repeat: no-repeat;
+    background-repeat: repeat-x;
+}
+
+#character {
+    position: absolute;
+    top: 230px;
+    left: 70px;
+}
+
+
+.newBlock {
+    
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+    background-image: url("images/newspaper.png");
+    position: absolute;
+    padding: 20px;
+    top: 200px;
+    left: 200px;
+    width: 200px;
+    height: 300px;
+
 }
