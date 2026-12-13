@@ -125,14 +125,16 @@ function backgroundF () {
         function invocarNewF () {
             New1.style.display = "block";
 
-            //Position
+            //Rotation
             var newBlockRotation = Math.random()  * 12 - 6;
-            console.log(newBlockRotation);
             New1.style.rotate = newBlockRotation+"deg";
-
-
-            
-            
+            //Position
+            var newBlockPosLeft = Math.random() * 700 + 100;
+            var newBlockPosTop = Math.random() * 300 + 100;
+            New1.style.left = newBlockPosLeft+"px"
+            New1.style.top = newBlockPosTop+"px"
+            console.log(newBlockPosLeft);
+            console.log(newBlockPosTop);            
             
             //True or False
 
