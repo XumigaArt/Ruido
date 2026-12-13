@@ -108,11 +108,12 @@ function invocarNewF () {
         backgroundF()
 
         //invocar New
+        var newsVelocity = 3000
 
         setTimeout(function () {
             setInterval(function () {
                 invocarNewF()
-            }, 3000)  
+            }, newsVelocity)  
         }, 3000)
     }
 
@@ -133,7 +134,7 @@ function invocarNewF () {
                         { opacity: 1 }
                     ],
                     {
-                        duration: 300, // 1 second fade-out
+                        duration: 300,
                         easing: "ease-out",
                         fill: "forwards"
                     }
@@ -160,7 +161,7 @@ function invocarNewF () {
                     { opacity: 0 }
                 ],
                 {
-                    duration: 300, // 1 second fade-out
+                    duration: 300,
                     easing: "ease-out",
                     fill: "forwards"
                 }
