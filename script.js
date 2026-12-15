@@ -83,14 +83,6 @@ function backgroundF () {
     },50)
 }
 
-function characterIconF () {
-    pos4=25;
-    setInterval(function () {
-        document.getElementById("characterIcon").style.left=pos4+"px"  ;
-        pos4+=0.1;
-    },50)
-}
-
 
 
 
@@ -99,6 +91,7 @@ function characterIconF () {
 
 
     function startGame() {
+        console.log("Whats Wrong?")
         background1.style.backgroundImage = "url(images/bg1.jpg)";
         background2.style.backgroundImage = "url(images/bg2.png)";
         background3.style.backgroundImage = "url(images/bg3.png)";
