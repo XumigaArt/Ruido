@@ -91,6 +91,10 @@ function characterIconF () {
     },50)
 }
 
+
+
+
+
 // JOGO 
 
 
