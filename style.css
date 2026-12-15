@@ -93,8 +93,7 @@ body {
 }
 
 
-.newBlock {
-    
+.newBlock {   
     color: black;
     background-image: url("images/newspaper.png");
     position: absolute;
