@@ -115,7 +115,7 @@ function characterIconF () {
         backgroundF()
 
         //HUD
-        
+        characterIconF()
 
         //invocar New
 
