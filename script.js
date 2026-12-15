@@ -83,6 +83,14 @@ function backgroundF () {
     },50)
 }
 
+function characterIconF () {
+    pos4=25;
+    setInterval(function () {
+        document.getElementById("characterIcon").style.left=pos4+"px"  ;
+        pos4+=0.1;
+    },50)
+}
+
 
 
 
@@ -90,7 +98,7 @@ function backgroundF () {
 // JOGO 
 
 
-    function startGame() {
+    function startGameF() {
         console.log("Whats Wrong?")
         background1.style.backgroundImage = "url(images/bg1.jpg)";
         background2.style.backgroundImage = "url(images/bg2.png)";
@@ -107,7 +115,7 @@ function backgroundF () {
         backgroundF()
 
         //HUD
-        characterIconF()
+        
 
         //invocar New
 
@@ -312,8 +320,7 @@ function backgroundF () {
     startButton.onclick = function() {
         audioBtnClickF();
         startMenu.style.display = "none";
-        console.log("Start button clicked, start menu hidden");
-        startGame();
+        startGameF();
     }
 
     startButton.onmouseover = function() {
