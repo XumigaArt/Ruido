@@ -19,7 +19,7 @@ window.onload = function() {
     var background1 = document.getElementById("background1");
     var background2 = document.getElementById("background2");
     var background3 = document.getElementById("background3");
-    var levelbar = document.getElementById("levelbar");
+    var hud = document.getElementById("hud");
 
     //News
 
@@ -83,6 +83,15 @@ function backgroundF () {
     },50)
 }
 
+function characterIconF () {
+    pos4=25;
+    setInterval(function () {
+        document.getElementById("characterIcon").style.left=pos4+"px"  ;
+        pos4+=0.1;
+    },50)
+}
+
+
 
 
 
@@ -93,7 +102,7 @@ function backgroundF () {
         background1.style.backgroundImage = "url(images/bg1.jpg)";
         background2.style.backgroundImage = "url(images/bg2.png)";
         background3.style.backgroundImage = "url(images/bg3.png)";
-        levelbar.style.backgroundImage = "url(images/path_bar.png)";
+        hud.style.backgroundImage = "url(images/hud.png)";
         jogo.style.display = "block";
 
 
@@ -103,6 +112,9 @@ function backgroundF () {
         
         //background
         backgroundF()
+
+        //HUD
+        characterIconF()
 
         //invocar New
 

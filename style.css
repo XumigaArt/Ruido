@@ -78,7 +78,7 @@ body {
     background-repeat: repeat-x;
 }
 
-#background1, #background2, #background3, #levelbar {
+#background1, #background2, #background3, #hud {
     position: absolute;
     height: 600px;
     width: 1000px;
@@ -122,4 +122,13 @@ body {
     font-size: 30px;
     text-decoration: underline;
 
+}
+
+/* HUD */
+
+#characterIcon {
+    position: absolute;
+    height: 50px;
+    top: 15px;
+    left: 25px;
 }
