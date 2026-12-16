@@ -418,7 +418,6 @@ function healthBarF (health) {
                 gameOver.style.display = "block";
                 clearInterval (invocarNew);
                 clearTimeout(winTime);
-                console.log(wintime);
             }
             tryAgainBtn.onclick = function() {
                 gameOver.style.display = "none";
