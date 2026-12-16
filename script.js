@@ -297,6 +297,7 @@ function healthBarF (health) {
                     healthBarF(health);
                     console.log("health="+health)
                     if (health < 1) {
+                        New1.style.display = "none";
                         gameOverF();
                     }
                 }
