@@ -25,6 +25,7 @@ window.onload = function() {
     var audioBtnHover = new Audio("sons/audioBtnHover.mp3");
     var audioBtnClick = new Audio("sons/audioBtnClick.mp3");
     var rightSound = new Audio("sons/right.mp3");
+    var wrongSound = new Audio("sons/wrong.mp3")
 
     var character = document.getElementById("character");
     var background1 = document.getElementById("background1");
@@ -32,6 +33,8 @@ window.onload = function() {
     var background3 = document.getElementById("background3");
     var hud = document.getElementById("hud");
 
+
+    var winTime = null;
     var backgroundAnimation = null;
     var characterAnimation = null;
     var characterIconAnimation = null;
@@ -121,6 +124,7 @@ function characterIconF () {
 
 
     function startGameF() {
+
         
         background1.style.backgroundImage = "url(images/bg1.jpg)";
         background2.style.backgroundImage = "url(images/bg2.png)";
@@ -188,7 +192,7 @@ function characterIconF () {
                 if (New1.style.display == "block") {
                     health-=1;
                     console.log("health="+health)
-                    if (health == 0) {
+                    if (health < 1) {
                         gameOverF();
                     }
                 }
@@ -278,7 +282,12 @@ function characterIconF () {
         var fakeBtn1 = document.getElementById("fakeBtn1")
         trueBtn1.onclick = function() {
             if (fakeOrTrue == false) {
+                wrongSound.play();
+                wrongSound.volume = 0.3;
                 health-=1;
+                if (health < 1) {
+                    gameOverF();
+                }
                 console.log("health="+health);
             }
             else {
@@ -289,7 +298,12 @@ function characterIconF () {
         }
         fakeBtn1.onclick = function() {
             if (fakeOrTrue == true) {
+                wrongSound.play();
+                wrongSound.volume = 0.3;
                 health-=1;
+                if (health < 1) {
+                    gameOverF();
+                }
                 console.log("health="+health);
             }
             else {
@@ -303,17 +317,22 @@ function characterIconF () {
         //GAME OVER
 
             function gameOverF () {
+                document.getElementById("body").style.backgroundColor = "#DD312F";
                 console.log("GAME OVER")
                 jogo.style.display = "none";
                 gameOver.style.display = "block";
                 clearInterval (invocarNew);
+                clearTimeout(winTime);
+                console.log(wintime);
             }
             tryAgainBtn.onclick = function() {
                 gameOver.style.display = "none";
                 jogo.style.display = "block";
+                document.getElementById("body").style.backgroundColor = "#383637";
                 startGameF();
             }
             gameOverReturnMenuBtn.onclick = function() {
+                document.getElementById("body").style.backgroundColor = "#383637";
                 gameOver.style.display = "none";
                 startMenu.style.display = "block";
             }
@@ -321,7 +340,7 @@ function characterIconF () {
 
         //WIN
         
-        setTimeout(() => {
+        winTime = setTimeout(() => {
             
                 jogo.style.display = "none";
                 win.style.display = "block";
