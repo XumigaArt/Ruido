@@ -131,3 +131,10 @@ body {
     top: 15px;
     left: 25px;
 }
+
+/* GAME OVER */
+
+#gameOver {
+    background-color: #DD312F;
+    padding: 100px;
+}

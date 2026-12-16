@@ -6,15 +6,21 @@ window.onload = function() {
     var startMenu = document.getElementById("startMenu");
     var win = document.getElementById("win");
     var jogo = document.getElementById("jogo");
+    var gameOver = document.getElementById("gameOver");
     startMenu.style.display = "none";
     jogo.style.display = "none";
     win.style.display = "none";
+    gameOver.style.display = "none";
+
 
 
     var startButton = document.getElementById("startButton");
     var optionsButton = document.getElementById("optionsButton");
     var quitButton = document.getElementById("quitButton");
     var winReturnMenuBtn = document.getElementById("winReturnMenuBtn");
+    var tryAgainBtn = document.getElementById("tryAgainBtn");
+    var gameOverReturnMenuBtn = document.getElementById("gameOverReturnMenuBtn");
+
     var startMenuBGAudio = new Audio("sons/startMenuBGAudio.mp3");
     var audioBtnHover = new Audio("sons/audioBtnHover.mp3");
     var audioBtnClick = new Audio("sons/audioBtnClick.mp3");
@@ -24,7 +30,11 @@ window.onload = function() {
     var background3 = document.getElementById("background3");
     var hud = document.getElementById("hud");
 
-    var backgroundAnimation = "null";
+    var backgroundAnimation = null;
+    var characterAnimation = null;
+    var characterIconAnimation = null;
+    var invocarNew = null;
+    
 
     //News
 
@@ -64,9 +74,9 @@ window.onload = function() {
 
 
 function animarPersonagemF() {
-
+    clearInterval (characterAnimation);
     sprite_num=1;
-    setInterval(function () {
+    characterAnimation = setInterval(function () {
         character.src = "images/character"+sprite_num+".png";
         sprite_num++
         if(sprite_num==3)
@@ -75,10 +85,11 @@ function animarPersonagemF() {
 }
 
 function backgroundF () {
+    clearInterval (backgroundAnimation);
     pos1=0;
     pos2=0;
     pos3=0;
-    var backgroundAnimation = setInterval(function () {
+    backgroundAnimation = setInterval(function () {
         document.getElementById("background1").style.backgroundPositionX=pos1+"px"  ;
         pos1-=1;
         document.getElementById("background2").style.backgroundPositionX=pos2+"px"  ;
@@ -89,17 +100,14 @@ function backgroundF () {
 }
 
 function characterIconF () {
+    clearInterval (characterIconAnimation);
     pos4=25;
-    setInterval(function () {
+     charaterIconAnimation = setInterval(function () {
         document.getElementById("characterIcon").style.left=pos4+"px"  ;
         pos4+=0.1;
     },50)
 }
 
-function clearDataF () {
-    clearInterval(backgroundAnimation);
-    console.log("Data Cleared")
-}
 
 
 
@@ -109,13 +117,15 @@ function clearDataF () {
 
 
     function startGameF() {
-
-        console.log("Whats Wrong?")
+        
         background1.style.backgroundImage = "url(images/bg1.jpg)";
         background2.style.backgroundImage = "url(images/bg2.png)";
         background3.style.backgroundImage = "url(images/bg3.png)";
         hud.style.backgroundImage = "url(images/hud.png)";
         jogo.style.display = "block";
+
+        var health = 5;
+        console.log("health="+health)
 
 
         // Character
@@ -156,15 +166,12 @@ function clearDataF () {
             var newBlockPosLeft = Math.random() * 700 + 100;
             var newBlockPosTop = Math.random() * 200 + 100;
             New1.style.left = newBlockPosLeft+"px"
-            New1.style.top = newBlockPosTop+"px"
-            console.log(newBlockPosLeft);
-            console.log(newBlockPosTop);            
+            New1.style.top = newBlockPosTop+"px"         
             
             //True or False
 
             var fakeOrTrue = Math.random() < 0.5;
 
-            console.log(fakeOrTrue);
             if (fakeOrTrue == false) {
                 invFakeNew()
             }
@@ -174,6 +181,13 @@ function clearDataF () {
 
             // Esconder New - Time's UP
             setTimeout(function() {
+                if (New1.style.display == "block") {
+                    health-=1;
+                    console.log("health="+health)
+                    if (health == 0) {
+                        gameOverF();
+                    }
+                }
                 New1.style.display = "none";
             },newsVelocity-4000)
             
@@ -181,8 +195,9 @@ function clearDataF () {
 
         //Invocar New1
 
+        clearInterval (invocarNew);
         setTimeout(function () {
-            setInterval(function () {
+            invocarNew = setInterval(function () {
                 invocarNewF()
             }, newsVelocity)  
         },)
@@ -258,7 +273,23 @@ function clearDataF () {
 
 
 
+        //GAME OVER
 
+            function gameOverF () {
+                console.log("GAME OVER")
+                jogo.style.display = "none";
+                gameOver.style.display = "block";
+                clearInterval (invocarNew);
+            }
+            tryAgainBtn.onclick = function() {
+                gameOver.style.display = "none";
+                jogo.style.display = "block";
+                startGameF();
+            }
+            gameOverReturnMenuBtn.onclick = function() {
+                gameOver.style.display = "none";
+                startMenu.style.display = "block";
+            }
 
 
         //WIN
@@ -267,17 +298,12 @@ function clearDataF () {
             
                 jogo.style.display = "none";
                 win.style.display = "block";
-                clearDataF();
             
-        }, 4000); //440000
+        }, 440000); //440000 //Tempo pra ganhar o jogo
 
         winReturnMenuBtn.onclick = function() {
             win.style.display = "none";
             startMenu.style.display = "block";
-            pos1 = 0
-            pos2 = 0
-            pos3 = 0
-            pos4 = 0
         }
     
 
