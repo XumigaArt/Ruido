@@ -4,9 +4,11 @@ window.onload = function() {
 
     var ruidoLogo = document.getElementById("ruidoLogo");
     var startMenu = document.getElementById("startMenu");
+    var win = document.getElementById("win");
     var jogo = document.getElementById("jogo");
     startMenu.style.display = "none";
     jogo.style.display = "none";
+    win.style.display = "none"
 
 
     var startButton = document.getElementById("startButton");
@@ -250,8 +252,14 @@ function characterIconF () {
 
 
 
-
-
+        //WIN
+        
+        setTimeout(() => {
+            
+                jogo.style.display = "none";
+                win.style.display = "block";
+            
+        }, 10000);
 
     }
 
