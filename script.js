@@ -32,6 +32,12 @@ window.onload = function() {
     var background2 = document.getElementById("background2");
     var background3 = document.getElementById("background3");
     var hud = document.getElementById("hud");
+    //var healthPoint1 = document.getElementById("healthPoint1");
+    //var healthPoint2 = document.getElementById("healthPoint2");
+    //var healthPoint3 = document.getElementById("healthPoint3");
+    //var healthPoint4 = document.getElementById("healthPoint4");
+    //var healthPoint5 = document.getElementById("healthPoint5");
+    var healthBar = document.getElementById("healthBar");
 
 
     var winTime = null;
@@ -116,6 +122,90 @@ function characterIconF () {
 }
 
 
+function healthBarF (health) {
+    if (health==5) {
+        healthPoint1.style.display = "inline";
+        healthPoint2.style.display = "inline";
+        healthPoint3.style.display = "inline";
+        healthPoint4.style.display = "inline";
+        healthPoint5.style.display = "inline";
+        healthBar.style.display = "none"
+        setTimeout (function() {healthBar.style.display = "block";},200)
+        setTimeout (function() {healthBar.style.display = "none";},400)
+        setTimeout (function() {healthBar.style.display = "block";},600)
+        setTimeout (function() {healthBar.style.display = "none";},800)
+        setTimeout (function() {healthBar.style.display = "block";},1000)
+        setTimeout (function() {healthBar.style.display = "none";},1200)
+        setTimeout (function() {healthBar.style.display = "block";},1400)
+        setTimeout (function() {healthBar.style.display = "none";},1600)
+        setTimeout (function() {healthBar.style.display = "block";},1800)
+    }
+    if (health==4) {
+        healthPoint1.style.display = "inline";
+        healthPoint2.style.display = "inline";
+        healthPoint3.style.display = "inline";
+        healthPoint4.style.display = "inline";
+        healthPoint5.style.display = "none";
+        healthBar.style.display = "none"
+        setTimeout (function() {healthBar.style.display = "block";},200)
+        setTimeout (function() {healthBar.style.display = "none";},400)
+        setTimeout (function() {healthBar.style.display = "block";},600)
+        setTimeout (function() {healthBar.style.display = "none";},800)
+        setTimeout (function() {healthBar.style.display = "block";},1000)
+        setTimeout (function() {healthBar.style.display = "none";},1200)
+        setTimeout (function() {healthBar.style.display = "block";},1400)
+        setTimeout (function() {healthBar.style.display = "none";},1600)
+        setTimeout (function() {healthBar.style.display = "block";},1800)
+    }
+    if (health==3) {
+        healthPoint1.style.display = "inline";
+        healthPoint2.style.display = "inline";
+        healthPoint3.style.display = "inline";
+        healthPoint4.style.display = "none";
+        healthPoint5.style.display = "none";
+        healthBar.style.display = "none"
+        setTimeout (function() {healthBar.style.display = "block";},200)
+        setTimeout (function() {healthBar.style.display = "none";},400)
+        setTimeout (function() {healthBar.style.display = "block";},600)
+        setTimeout (function() {healthBar.style.display = "none";},800)
+        setTimeout (function() {healthBar.style.display = "block";},1000)
+        setTimeout (function() {healthBar.style.display = "none";},1200)
+        setTimeout (function() {healthBar.style.display = "block";},1400)
+        setTimeout (function() {healthBar.style.display = "none";},1600)
+        setTimeout (function() {healthBar.style.display = "block";},1800)
+    }
+    if (health==2) {
+        healthPoint1.style.display = "inline";
+        healthPoint2.style.display = "inline";
+        healthPoint3.style.display = "none";
+        healthPoint4.style.display = "none";
+        healthPoint5.style.display = "none";
+        healthBar.style.display = "none"
+        setTimeout (function() {healthBar.style.display = "block";},200)
+        setTimeout (function() {healthBar.style.display = "none";},400)
+        setTimeout (function() {healthBar.style.display = "block";},600)
+        setTimeout (function() {healthBar.style.display = "none";},800)
+        setTimeout (function() {healthBar.style.display = "block";},1000)
+        setTimeout (function() {healthBar.style.display = "none";},1200)
+        setTimeout (function() {healthBar.style.display = "block";},1400)
+        setTimeout (function() {healthBar.style.display = "none";},1600)
+        setTimeout (function() {healthBar.style.display = "block";},1800)
+    }
+    if (health==1) {
+        healthPoint1.style.display = "inline";
+        healthPoint2.style.display = "none";
+        healthPoint3.style.display = "none";
+        healthPoint4.style.display = "none";
+        healthPoint5.style.display = "none";
+        healthBar.style.display = "none"
+        
+        setInterval (function() {
+            healthBar.style.display = "block";
+            setTimeout (function() {healthBar.style.display = "none";},200)
+        },400)
+    }
+
+}
 
 
 
@@ -133,6 +223,7 @@ function characterIconF () {
         jogo.style.display = "block";
 
         var health = 5;
+        healthBarF(health);
         console.log("health="+health)
 
 
@@ -191,6 +282,9 @@ function characterIconF () {
             setTimeout(function() {
                 if (New1.style.display == "block") {
                     health-=1;
+                    wrongSound.play();
+                    wrongSound.volume = 0.3;
+                    healthBarF(health);
                     console.log("health="+health)
                     if (health < 1) {
                         gameOverF();
@@ -285,6 +379,7 @@ function characterIconF () {
                 wrongSound.play();
                 wrongSound.volume = 0.3;
                 health-=1;
+                healthBarF(health);
                 if (health < 1) {
                     gameOverF();
                 }
@@ -301,6 +396,7 @@ function characterIconF () {
                 wrongSound.play();
                 wrongSound.volume = 0.3;
                 health-=1;
+                healthBarF(health);
                 if (health < 1) {
                     gameOverF();
                 }
