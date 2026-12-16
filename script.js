@@ -34,6 +34,8 @@ window.onload = function() {
     var characterAnimation = null;
     var characterIconAnimation = null;
     var invocarNew = null;
+
+    var fakeOrTrue = null;
     
 
     //News
@@ -190,6 +192,8 @@ function characterIconF () {
                 }
                 New1.style.display = "none";
             },newsVelocity-4000)
+
+            return fakeOrTrue
             
         }
 
@@ -198,7 +202,7 @@ function characterIconF () {
         clearInterval (invocarNew);
         setTimeout(function () {
             invocarNew = setInterval(function () {
-                invocarNewF()
+                fakeOrTrue=invocarNewF()
             }, newsVelocity)  
         },)
 
@@ -266,11 +270,24 @@ function characterIconF () {
 
 
 
+        // News Buttons
 
-
-
-
-
+        var trueBtn1 = document.getElementById("trueBtn1")
+        var fakeBtn1 = document.getElementById("fakeBtn1")
+        trueBtn1.onclick = function() {
+            if (fakeOrTrue == false) {
+                health-=1;
+                console.log("health="+health);
+            }
+            New1.style.display = "none";
+        }
+        fakeBtn1.onclick = function() {
+            if (fakeOrTrue == true) {
+                health-=1;
+                console.log("health="+health);
+            }
+            New1.style.display = "none";
+        }
 
 
         //GAME OVER
@@ -306,8 +323,10 @@ function characterIconF () {
             startMenu.style.display = "block";
         }
     
+        
 
     }
+
 
 
 
@@ -403,16 +422,7 @@ function characterIconF () {
 
 
 
-    // News Buttons
-
-    var trueBtn1 = document.getElementById("trueBtn1")
-    var fakeBtn1 = document.getElementById("fakeBtn1")
-    trueBtn1.onclick = function() {
-        New1.style.display = "none";
-    }
-    fakeBtn1.onclick = function() {
-        New1.style.display = "none";
-    }
+    
 
     
 
