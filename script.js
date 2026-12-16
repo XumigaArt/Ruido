@@ -24,6 +24,8 @@ window.onload = function() {
     var startMenuBGAudio = new Audio("sons/startMenuBGAudio.mp3");
     var audioBtnHover = new Audio("sons/audioBtnHover.mp3");
     var audioBtnClick = new Audio("sons/audioBtnClick.mp3");
+    var rightSound = new Audio("sons/right.mp3");
+
     var character = document.getElementById("character");
     var background1 = document.getElementById("background1");
     var background2 = document.getElementById("background2");
@@ -279,12 +281,20 @@ function characterIconF () {
                 health-=1;
                 console.log("health="+health);
             }
+            else {
+                rightSound.play();
+                rightSound.volume = 0.3;
+            }
             New1.style.display = "none";
         }
         fakeBtn1.onclick = function() {
             if (fakeOrTrue == true) {
                 health-=1;
                 console.log("health="+health);
+            }
+            else {
+                rightSound.play();
+                rightSound.volume = 0.3;
             }
             New1.style.display = "none";
         }
