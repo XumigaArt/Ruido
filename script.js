@@ -14,6 +14,7 @@ window.onload = function() {
     var startButton = document.getElementById("startButton");
     var optionsButton = document.getElementById("optionsButton");
     var quitButton = document.getElementById("quitButton");
+    var winReturnMenuBtn = document.getElementById("winReturnMenuBtn");
     var startMenuBGAudio = new Audio("sons/startMenuBGAudio.mp3");
     var audioBtnHover = new Audio("sons/audioBtnHover.mp3");
     var audioBtnClick = new Audio("sons/audioBtnClick.mp3");
@@ -22,6 +23,8 @@ window.onload = function() {
     var background2 = document.getElementById("background2");
     var background3 = document.getElementById("background3");
     var hud = document.getElementById("hud");
+
+    var backgroundAnimation = "null";
 
     //News
 
@@ -74,8 +77,8 @@ function animarPersonagemF() {
 function backgroundF () {
     pos1=0;
     pos2=0;
-    pos3=0
-    setInterval(function () {
+    pos3=0;
+    var backgroundAnimation = setInterval(function () {
         document.getElementById("background1").style.backgroundPositionX=pos1+"px"  ;
         pos1-=1;
         document.getElementById("background2").style.backgroundPositionX=pos2+"px"  ;
@@ -93,6 +96,11 @@ function characterIconF () {
     },50)
 }
 
+function clearDataF () {
+    clearInterval(backgroundAnimation);
+    console.log("Data Cleared")
+}
+
 
 
 
@@ -101,6 +109,7 @@ function characterIconF () {
 
 
     function startGameF() {
+
         console.log("Whats Wrong?")
         background1.style.backgroundImage = "url(images/bg1.jpg)";
         background2.style.backgroundImage = "url(images/bg2.png)";
@@ -258,8 +267,19 @@ function characterIconF () {
             
                 jogo.style.display = "none";
                 win.style.display = "block";
+                clearDataF();
             
-        }, 440000);
+        }, 4000); //440000
+
+        winReturnMenuBtn.onclick = function() {
+            win.style.display = "none";
+            startMenu.style.display = "block";
+            pos1 = 0
+            pos2 = 0
+            pos3 = 0
+            pos4 = 0
+        }
+    
 
     }
 
@@ -352,6 +372,7 @@ function characterIconF () {
     quitButton.onmouseover = function() {
         audioBtnHoverF()
     }
+
 
 
 
