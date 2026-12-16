@@ -28,6 +28,7 @@ window.onload = function() {
     var wrongSound = new Audio("sons/wrong.mp3")
 
     var character = document.getElementById("character");
+    var background0 = document.getElementById("background0");
     var background1 = document.getElementById("background1");
     var background2 = document.getElementById("background2");
     var background3 = document.getElementById("background3");
@@ -45,6 +46,7 @@ window.onload = function() {
     var characterAnimation = null;
     var characterIconAnimation = null;
     var invocarNew = null;
+    var healthBlink = null;
 
     var fakeOrTrue = null;
     
@@ -99,14 +101,17 @@ function animarPersonagemF() {
 
 function backgroundF () {
     clearInterval (backgroundAnimation);
+    pos0=0;
     pos1=0;
     pos2=0;
     pos3=0;
     backgroundAnimation = setInterval(function () {
+        document.getElementById("background0").style.backgroundPositionX=pos0+"px"  ;
+        pos0-=0.2;
         document.getElementById("background1").style.backgroundPositionX=pos1+"px"  ;
         pos1-=1;
         document.getElementById("background2").style.backgroundPositionX=pos2+"px"  ;
-        pos2-=5;
+        pos2-=2;
         document.getElementById("background3").style.backgroundPositionX=pos3+"px"  ;
         pos3-=10;
     },50)
@@ -124,6 +129,7 @@ function characterIconF () {
 
 function healthBarF (health) {
     if (health==5) {
+        clearInterval(healthBlink);
         healthPoint1.style.display = "inline";
         healthPoint2.style.display = "inline";
         healthPoint3.style.display = "inline";
@@ -141,6 +147,7 @@ function healthBarF (health) {
         setTimeout (function() {healthBar.style.display = "block";},1800)
     }
     if (health==4) {
+        clearInterval(healthBlink);
         healthPoint1.style.display = "inline";
         healthPoint2.style.display = "inline";
         healthPoint3.style.display = "inline";
@@ -158,6 +165,7 @@ function healthBarF (health) {
         setTimeout (function() {healthBar.style.display = "block";},1800)
     }
     if (health==3) {
+        clearInterval(healthBlink);
         healthPoint1.style.display = "inline";
         healthPoint2.style.display = "inline";
         healthPoint3.style.display = "inline";
@@ -175,6 +183,7 @@ function healthBarF (health) {
         setTimeout (function() {healthBar.style.display = "block";},1800)
     }
     if (health==2) {
+        clearInterval(healthBlink);
         healthPoint1.style.display = "inline";
         healthPoint2.style.display = "inline";
         healthPoint3.style.display = "none";
@@ -199,7 +208,7 @@ function healthBarF (health) {
         healthPoint5.style.display = "none";
         healthBar.style.display = "none"
         
-        setInterval (function() {
+        healthBlink = setInterval (function() {
             healthBar.style.display = "block";
             setTimeout (function() {healthBar.style.display = "none";},200)
         },400)
@@ -216,7 +225,8 @@ function healthBarF (health) {
     function startGameF() {
 
         
-        background1.style.backgroundImage = "url(images/bg1.jpg)";
+        background0.style.backgroundImage = "url(images/bg0.jpg)";
+        background1.style.backgroundImage = "url(images/bg1.png)";
         background2.style.backgroundImage = "url(images/bg2.png)";
         background3.style.backgroundImage = "url(images/bg3.png)";
         hud.style.backgroundImage = "url(images/hud.png)";
@@ -305,17 +315,6 @@ function healthBarF (health) {
                 fakeOrTrue=invocarNewF()
             }, newsVelocity)  
         },)
-
-
-
-
-
-
-
-
-
-
-
 
 
 

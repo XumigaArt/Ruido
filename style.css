@@ -78,7 +78,7 @@ body {
     background-repeat: repeat-x;
 }
 
-#background1, #background2, #background3, #hud {
+#background0, #background1, #background2, #background3, #hud {
     position: absolute;
     height: 600px;
     width: 1000px;
