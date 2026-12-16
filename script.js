@@ -224,7 +224,7 @@ function healthBarF (health) {
 
     function startGameF() {
 
-        
+             
         background0.style.backgroundImage = "url(images/bg0.jpg)";
         background1.style.backgroundImage = "url(images/bg1.png)";
         background2.style.backgroundImage = "url(images/bg2.png)";
@@ -301,7 +301,7 @@ function healthBarF (health) {
                         gameOverF();
                     }
                 }
-                New1.style.display = "none";
+                
             },newsVelocity-4000)
 
             return fakeOrTrue
