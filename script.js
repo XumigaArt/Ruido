@@ -1,4 +1,4 @@
-window.onload = function() {
+window.onload = function () {
 
 
 
@@ -7,19 +7,23 @@ window.onload = function() {
     var win = document.getElementById("win");
     var jogo = document.getElementById("jogo");
     var gameOver = document.getElementById("gameOver");
+    var yourKnowledge = document.getElementById("yourKnowledge");
     startMenu.style.display = "none";
     jogo.style.display = "none";
     win.style.display = "none";
     gameOver.style.display = "none";
+    yourKnowledge.style.display = "none";
 
 
 
     var startButton = document.getElementById("startButton");
+    var yourKnowledgeButton = document.getElementById("yourKnowledgeButton");
     var optionsButton = document.getElementById("optionsButton");
     var quitButton = document.getElementById("quitButton");
     var winReturnMenuBtn = document.getElementById("winReturnMenuBtn");
     var tryAgainBtn = document.getElementById("tryAgainBtn");
     var gameOverReturnMenuBtn = document.getElementById("gameOverReturnMenuBtn");
+    var closeYK = document.getElementById("closeYK");
 
     var startMenuBGAudio = new Audio("sons/startMenuBGAudio.mp3");
     var audioBtnHover = new Audio("sons/audioBtnHover.mp3");
@@ -33,11 +37,11 @@ window.onload = function() {
     var background2 = document.getElementById("background2");
     var background3 = document.getElementById("background3");
     var hud = document.getElementById("hud");
-    //var healthPoint1 = document.getElementById("healthPoint1");
-    //var healthPoint2 = document.getElementById("healthPoint2");
-    //var healthPoint3 = document.getElementById("healthPoint3");
-    //var healthPoint4 = document.getElementById("healthPoint4");
-    //var healthPoint5 = document.getElementById("healthPoint5");
+    var healthPoint1 = document.getElementById("healthPoint1");
+    var healthPoint2 = document.getElementById("healthPoint2");
+    var healthPoint3 = document.getElementById("healthPoint3");
+    var healthPoint4 = document.getElementById("healthPoint4");
+    var healthPoint5 = document.getElementById("healthPoint5");
     var healthBar = document.getElementById("healthBar");
 
 
@@ -49,16 +53,16 @@ window.onload = function() {
     var healthBlink = null;
 
     var fakeOrTrue = null;
-    
+
 
     //News
 
     var New1 = document.getElementById("New1");
     New1.style.display = "none";
-    
-    
 
-// Sons
+
+
+    // Sons
 
 
 
@@ -84,147 +88,150 @@ window.onload = function() {
 
 
 
-// Funcoes?
+    // Funcoes?
 
 
 
-function animarPersonagemF() {
-    clearInterval (characterAnimation);
-    sprite_num=1;
-    characterAnimation = setInterval(function () {
-        character.src = "images/character"+sprite_num+".png";
-        sprite_num++
-        if(sprite_num==3)
-            sprite_num=1;
-    },200)
-}
-
-function backgroundF () {
-    clearInterval (backgroundAnimation);
-    pos0=0;
-    pos1=0;
-    pos2=0;
-    pos3=0;
-    backgroundAnimation = setInterval(function () {
-        document.getElementById("background0").style.backgroundPositionX=pos0+"px"  ;
-        pos0-=0.2;
-        document.getElementById("background1").style.backgroundPositionX=pos1+"px"  ;
-        pos1-=1;
-        document.getElementById("background2").style.backgroundPositionX=pos2+"px"  ;
-        pos2-=2;
-        document.getElementById("background3").style.backgroundPositionX=pos3+"px"  ;
-        pos3-=10;
-    },50)
-}
-
-function characterIconF () {
-    clearInterval (characterIconAnimation);
-    pos4=25;
-     charaterIconAnimation = setInterval(function () {
-        document.getElementById("characterIcon").style.left=pos4+"px"  ;
-        pos4+=0.1;
-    },50)
-}
-
-
-function healthBarF (health) {
-    if (health==5) {
-        clearInterval(healthBlink);
-        healthPoint1.style.display = "inline";
-        healthPoint2.style.display = "inline";
-        healthPoint3.style.display = "inline";
-        healthPoint4.style.display = "inline";
-        healthPoint5.style.display = "inline";
-        healthBar.style.display = "none"
-        setTimeout (function() {healthBar.style.display = "block";},200)
-        setTimeout (function() {healthBar.style.display = "none";},400)
-        setTimeout (function() {healthBar.style.display = "block";},600)
-        setTimeout (function() {healthBar.style.display = "none";},800)
-        setTimeout (function() {healthBar.style.display = "block";},1000)
-        setTimeout (function() {healthBar.style.display = "none";},1200)
-        setTimeout (function() {healthBar.style.display = "block";},1400)
-        setTimeout (function() {healthBar.style.display = "none";},1600)
-        setTimeout (function() {healthBar.style.display = "block";},1800)
-    }
-    if (health==4) {
-        clearInterval(healthBlink);
-        healthPoint1.style.display = "inline";
-        healthPoint2.style.display = "inline";
-        healthPoint3.style.display = "inline";
-        healthPoint4.style.display = "inline";
-        healthPoint5.style.display = "none";
-        healthBar.style.display = "none"
-        setTimeout (function() {healthBar.style.display = "block";},200)
-        setTimeout (function() {healthBar.style.display = "none";},400)
-        setTimeout (function() {healthBar.style.display = "block";},600)
-        setTimeout (function() {healthBar.style.display = "none";},800)
-        setTimeout (function() {healthBar.style.display = "block";},1000)
-        setTimeout (function() {healthBar.style.display = "none";},1200)
-        setTimeout (function() {healthBar.style.display = "block";},1400)
-        setTimeout (function() {healthBar.style.display = "none";},1600)
-        setTimeout (function() {healthBar.style.display = "block";},1800)
-    }
-    if (health==3) {
-        clearInterval(healthBlink);
-        healthPoint1.style.display = "inline";
-        healthPoint2.style.display = "inline";
-        healthPoint3.style.display = "inline";
-        healthPoint4.style.display = "none";
-        healthPoint5.style.display = "none";
-        healthBar.style.display = "none"
-        setTimeout (function() {healthBar.style.display = "block";},200)
-        setTimeout (function() {healthBar.style.display = "none";},400)
-        setTimeout (function() {healthBar.style.display = "block";},600)
-        setTimeout (function() {healthBar.style.display = "none";},800)
-        setTimeout (function() {healthBar.style.display = "block";},1000)
-        setTimeout (function() {healthBar.style.display = "none";},1200)
-        setTimeout (function() {healthBar.style.display = "block";},1400)
-        setTimeout (function() {healthBar.style.display = "none";},1600)
-        setTimeout (function() {healthBar.style.display = "block";},1800)
-    }
-    if (health==2) {
-        clearInterval(healthBlink);
-        healthPoint1.style.display = "inline";
-        healthPoint2.style.display = "inline";
-        healthPoint3.style.display = "none";
-        healthPoint4.style.display = "none";
-        healthPoint5.style.display = "none";
-        healthBar.style.display = "none"
-        setTimeout (function() {healthBar.style.display = "block";},200)
-        setTimeout (function() {healthBar.style.display = "none";},400)
-        setTimeout (function() {healthBar.style.display = "block";},600)
-        setTimeout (function() {healthBar.style.display = "none";},800)
-        setTimeout (function() {healthBar.style.display = "block";},1000)
-        setTimeout (function() {healthBar.style.display = "none";},1200)
-        setTimeout (function() {healthBar.style.display = "block";},1400)
-        setTimeout (function() {healthBar.style.display = "none";},1600)
-        setTimeout (function() {healthBar.style.display = "block";},1800)
-    }
-    if (health==1) {
-        healthPoint1.style.display = "inline";
-        healthPoint2.style.display = "none";
-        healthPoint3.style.display = "none";
-        healthPoint4.style.display = "none";
-        healthPoint5.style.display = "none";
-        healthBar.style.display = "none"
-        
-        healthBlink = setInterval (function() {
-            healthBar.style.display = "block";
-            setTimeout (function() {healthBar.style.display = "none";},200)
-        },400)
+    function animarPersonagemF() {
+        clearInterval(characterAnimation);
+        sprite_num = 1;
+        characterAnimation = setInterval(function () {
+            character.src = "images/character" + sprite_num + ".png";
+            sprite_num++
+            if (sprite_num == 3)
+                sprite_num = 1;
+        }, 200)
     }
 
-}
+    function backgroundF() {
+        clearInterval(backgroundAnimation);
+        pos0 = 0;
+        pos1 = 0;
+        pos2 = 0;
+        pos3 = 0;
+        backgroundAnimation = setInterval(function () {
+            document.getElementById("background0").style.backgroundPositionX = pos0 + "px";
+            pos0 -= 0.2;
+            document.getElementById("background1").style.backgroundPositionX = pos1 + "px";
+            pos1 -= 1;
+            document.getElementById("background2").style.backgroundPositionX = pos2 + "px";
+            pos2 -= 2;
+            document.getElementById("background3").style.backgroundPositionX = pos3 + "px";
+            pos3 -= 10;
+        }, 50)
+    }
+
+    function characterIconF() {
+        clearInterval(characterIconAnimation);
+        pos4 = 25;
+        charaterIconAnimation = setInterval(function () {
+            document.getElementById("characterIcon").style.left = pos4 + "px";
+            pos4 += 0.1;
+        }, 50)
+    }
+
+
+    function healthBarF(health) {
+        if (health == 5) {
+            clearInterval(healthBlink);
+            //for (i = 1; i <= 5; i++) {
+            //    document.getElementById("healthPoint" + i).style.display = "inline";
+            //}
+            healthPoint1.style.display = "inline";
+            healthPoint2.style.display = "inline";
+            healthPoint3.style.display = "inline";
+            healthPoint4.style.display = "inline";
+            healthPoint5.style.display = "inline";
+            healthBar.style.display = "none"
+            setTimeout(function () { healthBar.style.display = "block"; }, 200)
+            setTimeout(function () { healthBar.style.display = "none"; }, 400)
+            setTimeout(function () { healthBar.style.display = "block"; }, 600)
+            setTimeout(function () { healthBar.style.display = "none"; }, 800)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1000)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1200)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1400)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1600)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1800)
+        }
+        if (health == 4) {
+            clearInterval(healthBlink);
+            healthPoint1.style.display = "inline";
+            healthPoint2.style.display = "inline";
+            healthPoint3.style.display = "inline";
+            healthPoint4.style.display = "inline";
+            healthPoint5.style.display = "none";
+            healthBar.style.display = "none"
+            setTimeout(function () { healthBar.style.display = "block"; }, 200)
+            setTimeout(function () { healthBar.style.display = "none"; }, 400)
+            setTimeout(function () { healthBar.style.display = "block"; }, 600)
+            setTimeout(function () { healthBar.style.display = "none"; }, 800)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1000)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1200)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1400)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1600)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1800)
+        }
+        if (health == 3) {
+            clearInterval(healthBlink);
+            healthPoint1.style.display = "inline";
+            healthPoint2.style.display = "inline";
+            healthPoint3.style.display = "inline";
+            healthPoint4.style.display = "none";
+            healthPoint5.style.display = "none";
+            healthBar.style.display = "none"
+            setTimeout(function () { healthBar.style.display = "block"; }, 200)
+            setTimeout(function () { healthBar.style.display = "none"; }, 400)
+            setTimeout(function () { healthBar.style.display = "block"; }, 600)
+            setTimeout(function () { healthBar.style.display = "none"; }, 800)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1000)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1200)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1400)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1600)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1800)
+        }
+        if (health == 2) {
+            clearInterval(healthBlink);
+            healthPoint1.style.display = "inline";
+            healthPoint2.style.display = "inline";
+            healthPoint3.style.display = "none";
+            healthPoint4.style.display = "none";
+            healthPoint5.style.display = "none";
+            healthBar.style.display = "none"
+            setTimeout(function () { healthBar.style.display = "block"; }, 200)
+            setTimeout(function () { healthBar.style.display = "none"; }, 400)
+            setTimeout(function () { healthBar.style.display = "block"; }, 600)
+            setTimeout(function () { healthBar.style.display = "none"; }, 800)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1000)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1200)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1400)
+            setTimeout(function () { healthBar.style.display = "none"; }, 1600)
+            setTimeout(function () { healthBar.style.display = "block"; }, 1800)
+        }
+        if (health == 1) {
+            healthPoint1.style.display = "inline";
+            healthPoint2.style.display = "none";
+            healthPoint3.style.display = "none";
+            healthPoint4.style.display = "none";
+            healthPoint5.style.display = "none";
+            healthBar.style.display = "none"
+
+            healthBlink = setInterval(function () {
+                healthBar.style.display = "block";
+                setTimeout(function () { healthBar.style.display = "none"; }, 200)
+            }, 400)
+        }
+
+    }
 
 
 
 
-// JOGO 
+    // JOGO 
 
 
     function startGameF() {
 
-             
+
         background0.style.backgroundImage = "url(images/bg0.jpg)";
         background1.style.backgroundImage = "url(images/bg1.png)";
         background2.style.backgroundImage = "url(images/bg2.png)";
@@ -234,13 +241,13 @@ function healthBarF (health) {
 
         var health = 5;
         healthBarF(health);
-        console.log("health="+health)
+        console.log("health=" + health)
 
 
         // Character
         animarPersonagemF()
-        
-        
+
+
         //background
         backgroundF()
 
@@ -252,31 +259,31 @@ function healthBarF (health) {
         var newsVelocity = 10000
 
 
-        function invTrueNew () {
+        function invTrueNew() {
 
             document.getElementById("h2New1").innerHTML = "True New"
             document.getElementById("pNew1").innerHTML = "Esta notícia é factual!!"
         }
 
-        function invFakeNew () {
+        function invFakeNew() {
 
             document.getElementById("h2New1").innerHTML = "Fake New"
             document.getElementById("pNew1").innerHTML = "Esta notícia é falsa!!"
         }
 
 
-        function invocarNewF () {
+        function invocarNewF() {
             New1.style.display = "block";
 
             //Rotation
-            var newBlockRotation = Math.random()  * 12 - 6;
-            New1.style.rotate = newBlockRotation+"deg";
+            var newBlockRotation = Math.random() * 12 - 6;
+            New1.style.rotate = newBlockRotation + "deg";
             //Position
             var newBlockPosLeft = Math.random() * 700 + 100;
             var newBlockPosTop = Math.random() * 200 + 100;
-            New1.style.left = newBlockPosLeft+"px"
-            New1.style.top = newBlockPosTop+"px"         
-            
+            New1.style.left = newBlockPosLeft + "px"
+            New1.style.top = newBlockPosTop + "px"
+
             //True or False
 
             var fakeOrTrue = Math.random() < 0.5;
@@ -289,32 +296,32 @@ function healthBarF (health) {
             }
 
             // Esconder New - Time's UP
-            setTimeout(function() {
+            setTimeout(function () {
                 if (New1.style.display == "block") {
-                    health-=1;
+                    health -= 1;
                     wrongSound.play();
                     wrongSound.volume = 0.3;
                     healthBarF(health);
-                    console.log("health="+health)
+                    console.log("health=" + health)
                     if (health < 1) {
                         New1.style.display = "none";
                         gameOverF();
                     }
                 }
-                
-            },newsVelocity-4000)
+
+            }, newsVelocity - 4000)
 
             return fakeOrTrue
-            
+
         }
 
         //Invocar New1
 
-        clearInterval (invocarNew);
+        clearInterval(invocarNew);
         setTimeout(function () {
             invocarNew = setInterval(function () {
-                fakeOrTrue=invocarNewF()
-            }, newsVelocity)  
+                fakeOrTrue = invocarNewF()
+            }, newsVelocity)
         },)
 
 
@@ -374,16 +381,16 @@ function healthBarF (health) {
 
         var trueBtn1 = document.getElementById("trueBtn1")
         var fakeBtn1 = document.getElementById("fakeBtn1")
-        trueBtn1.onclick = function() {
+        trueBtn1.onclick = function () {
             if (fakeOrTrue == false) {
                 wrongSound.play();
                 wrongSound.volume = 0.3;
-                health-=1;
+                health -= 1;
                 healthBarF(health);
                 if (health < 1) {
                     gameOverF();
                 }
-                console.log("health="+health);
+                console.log("health=" + health);
             }
             else {
                 rightSound.play();
@@ -391,16 +398,16 @@ function healthBarF (health) {
             }
             New1.style.display = "none";
         }
-        fakeBtn1.onclick = function() {
+        fakeBtn1.onclick = function () {
             if (fakeOrTrue == true) {
                 wrongSound.play();
                 wrongSound.volume = 0.3;
-                health-=1;
+                health -= 1;
                 healthBarF(health);
                 if (health < 1) {
                     gameOverF();
                 }
-                console.log("health="+health);
+                console.log("health=" + health);
             }
             else {
                 rightSound.play();
@@ -412,49 +419,49 @@ function healthBarF (health) {
 
         //GAME OVER
 
-            function gameOverF () {
-                document.getElementById("body").style.backgroundColor = "#DD312F";
-                console.log("GAME OVER")
-                jogo.style.display = "none";
-                gameOver.style.display = "block";
-                clearInterval (invocarNew);
-                clearTimeout(winTime);
-            }
-            tryAgainBtn.onclick = function() {
-                gameOver.style.display = "none";
-                jogo.style.display = "block";
-                document.getElementById("body").style.backgroundColor = "#383637";
-                startGameF();
-            }
-            gameOverReturnMenuBtn.onclick = function() {
-                document.getElementById("body").style.backgroundColor = "#383637";
-                gameOver.style.display = "none";
-                startMenu.style.display = "block";
-            }
+        function gameOverF() {
+            document.getElementById("body").style.backgroundColor = "#DD312F";
+            console.log("GAME OVER")
+            jogo.style.display = "none";
+            gameOver.style.display = "block";
+            clearInterval(invocarNew);
+            clearTimeout(winTime);
+        }
+        tryAgainBtn.onclick = function () {
+            gameOver.style.display = "none";
+            jogo.style.display = "block";
+            document.getElementById("body").style.backgroundColor = "#383637";
+            startGameF();
+        }
+        gameOverReturnMenuBtn.onclick = function () {
+            document.getElementById("body").style.backgroundColor = "#383637";
+            gameOver.style.display = "none";
+            startMenu.style.display = "block";
+        }
 
 
         //WIN
-        
+
         winTime = setTimeout(() => {
-            
-                jogo.style.display = "none";
-                win.style.display = "block";
-            
+
+            jogo.style.display = "none";
+            win.style.display = "block";
+
         }, 440000); //440000 //Tempo pra ganhar o jogo
 
-        winReturnMenuBtn.onclick = function() {
+        winReturnMenuBtn.onclick = function () {
             win.style.display = "none";
             startMenu.style.display = "block";
         }
-    
-        
+
+
 
     }
 
 
 
 
-//Start Menu
+    //Start Menu
 
     function startMenuF() {
         startMenuBGAudio.play();
@@ -482,63 +489,85 @@ function healthBarF (health) {
         }
     }
 
-    
 
 
-//Logo Inicial
+
+    //Logo Inicial
 
     var ruidoLogo = document.getElementById("ruidoLogo");
 
-    ruidoLogo.onclick = function() {
+    ruidoLogo.onclick = function () {
         const fadeOut = ruidoLogo.animate(
-                [
-                    { opacity: 1 },
-                    { opacity: 0 }
-                ],
-                {
-                    duration: 300,
-                    easing: "ease-out",
-                    fill: "forwards"
-                }
-            );
+            [
+                { opacity: 1 },
+                { opacity: 0 }
+            ],
+            {
+                duration: 300,
+                easing: "ease-out",
+                fill: "forwards"
+            }
+        );
 
-            fadeOut.onfinish = () => {
-                ruidoLogo.style.display = "none";
-            };
+        fadeOut.onfinish = () => {
+            ruidoLogo.style.display = "none";
+        };
 
-            
-        startMenuF();    
+
+        startMenuF();
     }
 
 
 
     //Buttons
 
-    startButton.onclick = function() {
+    startButton.onclick = function () {
         audioBtnClickF();
         startMenu.style.display = "none";
         startGameF();
     }
 
-    startButton.onmouseover = function() {
+    startButton.onmouseover = function () {
+        audioBtnHoverF()
+    }
+
+    yourKnowledgeButton.onclick = function () {
+        audioBtnClickF();
+        startMenu.style.display = "none";
+        yourKnowledge.style.display = "block";
+    }
+
+    yourKnowledgeButton.onmouseover = function () {
         audioBtnHoverF()
     }
 
 
-    optionsButton.onclick = function() {
+    optionsButton.onclick = function () {
         audioBtnClickF();
     }
 
-    optionsButton.onmouseover = function() {
+    optionsButton.onmouseover = function () {
         audioBtnHoverF()
     }
-    
 
-    quitButton.onclick = function() {
+
+    quitButton.onclick = function () {
         audioBtnClickF();
     }
 
-    quitButton.onmouseover = function() {
+    quitButton.onmouseover = function () {
+        audioBtnHoverF()
+    }
+
+    // Your Knowledge Button
+
+    closeYK.onclick = function () {
+        audioBtnClickF();
+        yourKnowledge.style.display = "none";
+        startMenu.style.display = "block";
+    }
+
+    closeYK.onmouseover = function () {
         audioBtnHoverF()
     }
 
@@ -546,9 +575,10 @@ function healthBarF (health) {
 
 
 
-    
 
-    
+
+
+
 
 
 

@@ -58,11 +58,25 @@ body {
     color: white;
     border: none;
     
-    padding: 3px 20px;
+    /* padding: 3px 20px; */
     font-size: 3rem;
 }
 
 .menuBtn:hover {
+    
+    background-color: #DD312F;
+    font-family: "Bahiana", sans-serif;
+}
+
+
+/* Close Buttons */
+
+.closeBtn {
+    position: relative;
+    padding: 30 px;
+}
+
+.closeBtn:hover {
     
     background-color: #DD312F;
     font-family: "Bahiana", sans-serif;
@@ -144,3 +158,13 @@ body {
     margin: 4px;
 }
 
+/* Your Knowledge */
+
+.knowledgeIcon {
+    padding: 10px;
+}
+
+.knowledgeIcon:hover {
+    border-radius: 100px;
+    background-color: yellow
+}
