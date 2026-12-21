@@ -188,7 +188,7 @@ body {
     flex-wrap: nowrap;
 }
 
-.difArrow  {
+.optionsArrow  {
     background-color: #383637;
     font-family: "Bahiana", sans-serif;
     color: white;
@@ -196,6 +196,6 @@ body {
     font-size: 3rem;
 }
 
-.difArrow:hover  {
+.optionsArrow:hover  {
     background-color: #DD312F;
 }

@@ -47,10 +47,15 @@ window.onload = function () {
     var healthPoint5 = document.getElementById("healthPoint5");
     var healthBar = document.getElementById("healthBar");
 
+    // Options
+
     var dificulty = document.getElementById("dificulty");
     var difArrowLeft = document.getElementById("difArrowLeft");
     var difArrowRight = document.getElementById("difArrowRight");
-
+    var musicVolume = document.getElementById("musicVolume");
+    musicVolume.value = 0.3;
+    var musicArrowLeft = document.getElementById("musicArrowLeft");
+    var musicArrowRight = document.getElementById("musicArrowRight");
 
     var winTime = null;
     var backgroundAnimation = null;
@@ -612,6 +617,8 @@ window.onload = function () {
             dificulty.innerHTML = "medium";       
         }   
     } 
+
+    musicArrowLeft.onclick = function () {
 
 
 
