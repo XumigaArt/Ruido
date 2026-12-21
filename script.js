@@ -8,11 +8,13 @@ window.onload = function () {
     var jogo = document.getElementById("jogo");
     var gameOver = document.getElementById("gameOver");
     var yourKnowledge = document.getElementById("yourKnowledge");
+    var options = document.getElementById("options");
     startMenu.style.display = "none";
     jogo.style.display = "none";
     win.style.display = "none";
     gameOver.style.display = "none";
     yourKnowledge.style.display = "none";
+    options.style.display = "none";
 
 
 
@@ -24,6 +26,7 @@ window.onload = function () {
     var tryAgainBtn = document.getElementById("tryAgainBtn");
     var gameOverReturnMenuBtn = document.getElementById("gameOverReturnMenuBtn");
     var closeYK = document.getElementById("closeYK");
+    var closeOptions = document.getElementById("closeOptions");
 
     var startMenuBGAudio = new Audio("sons/startMenuBGAudio.mp3");
     var audioBtnHover = new Audio("sons/audioBtnHover.mp3");
@@ -43,6 +46,10 @@ window.onload = function () {
     var healthPoint4 = document.getElementById("healthPoint4");
     var healthPoint5 = document.getElementById("healthPoint5");
     var healthBar = document.getElementById("healthBar");
+
+    var dificulty = document.getElementById("dificulty");
+    var difArrowLeft = document.getElementById("difArrowLeft");
+    var difArrowRight = document.getElementById("difArrowRight");
 
 
     var winTime = null;
@@ -538,12 +545,14 @@ window.onload = function () {
     }
 
     yourKnowledgeButton.onmouseover = function () {
-        audioBtnHoverF()
+        audioBtnHoverF()   
     }
 
 
     optionsButton.onclick = function () {
         audioBtnClickF();
+        startMenu.style.display = "none";
+        options.style.display = "block";
     }
 
     optionsButton.onmouseover = function () {
@@ -571,6 +580,38 @@ window.onload = function () {
         audioBtnHoverF()
     }
 
+    // Options Button
+
+    closeOptions.onclick = function () {
+        audioBtnClickF();
+        options.style.display = "none";
+        startMenu.style.display = "block";
+    }
+
+    closeOptions.onmouseover = function () {
+        audioBtnHoverF()
+    }
+
+    
+
+    difArrowLeft.onclick = function () {
+        audioBtnClickF();
+        if (dificulty.innerHTML == "medium") {
+            dificulty.innerHTML = "easy";       
+        }      
+        if (dificulty.innerHTML == "hard") {
+            dificulty.innerHTML = "medium";       
+        }   
+    }
+    difArrowRight.onclick = function () {
+        audioBtnClickF();
+        if (dificulty.innerHTML == "medium") {
+            dificulty.innerHTML = "hard";       
+        }      
+        if (dificulty.innerHTML == "easy") {
+            dificulty.innerHTML = "medium";       
+        }   
+    } 
 
 
 

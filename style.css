@@ -74,6 +74,11 @@ body {
 .closeBtn {
     position: relative;
     padding: 30 px;
+    background-color: #383637;
+    font-family: "Bahiana", sans-serif;
+    color: white;
+    border: none;
+    font-size: 3rem;
 }
 
 .closeBtn:hover {
@@ -167,4 +172,30 @@ body {
 .knowledgeIcon:hover {
     border-radius: 100px;
     background-color: yellow
+}
+
+/* Options */
+
+#options {
+    color: white;
+}
+
+#dificultyOptions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+.difArrow  {
+    background-color: #383637;
+    font-family: "Bahiana", sans-serif;
+    color: white;
+    border: none;
+    font-size: 3rem;
+}
+
+.difArrow:hover  {
+    background-color: #DD312F;
 }
