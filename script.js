@@ -601,7 +601,7 @@ window.onload = function () {
 
     
 
-    difArrowLeft.onclick = function () {
+    difArrowLeft.onclick = function () { //aprender fazer isto com um array
         audioBtnClickF();
         if (dificulty.innerHTML == "medium") {
             dificulty.innerHTML = "easy";       
