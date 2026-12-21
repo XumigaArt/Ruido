@@ -53,7 +53,9 @@ window.onload = function () {
     var difArrowLeft = document.getElementById("difArrowLeft");
     var difArrowRight = document.getElementById("difArrowRight");
     var musicVolume = document.getElementById("musicVolume");
-    musicVolume.value = 0.3;
+    var musicVolumePercent = document.getElementById("musicVolumePercent");
+    musicVolume = 0.3;
+    musicVolumePercent.innerHTML= "30%";
     var musicArrowLeft = document.getElementById("musicArrowLeft");
     var musicArrowRight = document.getElementById("musicArrowRight");
 
@@ -618,7 +620,26 @@ window.onload = function () {
         }   
     } 
 
+
+
+    // NOT WORKING
+
     musicArrowLeft.onclick = function () {
+        console.log("leftArrow");
+        
+        if (musicVolumePercent.innerHTML == "30%") {
+            musicVolume = 0.2;
+            musicVolumePercent.innerHtml = "20%";
+        }
+        if (musicVolumePercent.innerHTML == "20%") {
+            musicVolume = 0.1;
+            musicVolumePercent.innerHtml = "10%";
+        }
+        if (musicVolumePercent.innerHTML == "10%") {
+            musicVolume = 0;
+            musicVolumePercent.innerHtml = "0%";
+        }
+    }
 
 
 
